@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credova – Complete Platform</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ============================================
+                   COMPLETE STYLING
+                   ============================================ */
+        :root {
+            --primary: #0F172A;
+            --secondary: #2563EB;
+            --accent: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-gray: #64748B;
+            --text-light: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-white: #0F172A;
+            --bg-light: #1E293B;
+            --text-dark: #F8FAFC;
+            --text-gray: #94A3B8;
+            --text-light: #64748B;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border: none; border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif; font-weight: 600;
+            font-size: 0.95rem; cursor: pointer; transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--secondary); color: white; }
+        .btn-primary:hover { background: #1D4ED8; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.3); }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(16,185,129,0.3); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #DC2626; transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--text-dark); border: 2px solid var(--border-color); }
+        .btn-outline:hover { border-color: var(--secondary); color: var(--secondary); }
+        .btn-ghost { background: transparent; color: var(--text-gray); }
+        .btn-ghost:hover { background: var(--bg-light); color: var(--text-dark); }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 16px 0; background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        [data-theme="dark"] .navbar { background: rgba(15,23,42,0.9); }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; color: var(--text-dark); text-decoration: none; }
+        .nav-logo i { color: var(--secondary); font-size: 1.8rem; }
+        .nav-logo span { color: var(--secondary); }
+        .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-weight: 500; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--secondary); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .theme-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-gray); padding: 8px; border-radius: 50%; transition: var(--transition); }
+        .theme-toggle:hover { background: var(--bg-light); color: var(--text-dark); }
+        .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 4px; }
+        .hamburger span { width: 28px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: var(--transition); }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 140px 0 80px; min-height: 100vh; display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .hero-content h1 { font-size: 4rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.02em; }
+        .hero-content h1 .highlight { background: linear-gradient(135deg, var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-content p { font-size: 1.25rem; color: var(--text-gray); max-width: 520px; margin-bottom: 36px; line-height: 1.8; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero-stats { display: flex; gap: 48px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border-color); }
+        .hero-stats .stat h3 { font-size: 2rem; font-weight: 800; color: var(--secondary); }
+        .hero-stats .stat p { font-size: 0.9rem; color: var(--text-gray); margin: 0; }
+        .hero-card { background: var(--bg-white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow-lg); width: 100%; max-width: 480px; border: 1px solid var(--border-color); transition: var(--transition); }
+        .hero-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+        .hero-card .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        .hero-card .card-header .badge { background: var(--accent); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .hero-card .feature-list { list-style: none; }
+        .hero-card .feature-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-color); color: var(--text-gray); }
+        .hero-card .feature-list li:last-child { border-bottom: none; }
+        .hero-card .feature-list li i { color: var(--accent); font-size: 1.1rem; width: 24px; }
+
+        /* ===== SECTIONS ===== */
+        .section { padding: 80px 0; }
+        .section-header { text-align: center; max-width: 640px; margin: 0 auto 60px; }
+        .section-header h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .section-header p { color: var(--text-gray); font-size: 1.15rem; }
+
+        /* ===== FEATURES ===== */
+        .features { background: var(--bg-white); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .feature-card { background: var(--bg-light); padding: 36px; border-radius: var(--radius); transition: var(--transition); border: 1px solid var(--border-color); }
+        .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--secondary); }
+        .feature-card .icon { width: 56px; height: 56px; background: rgba(37,99,235,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--secondary); margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .feature-card p { color: var(--text-gray); font-size: 0.95rem; line-height: 1.7; }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-preview { background: var(--bg-light); }
+        .dashboard-mock { background: var(--bg-white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); }
+        .dashboard-mock .mock-header { padding: 20px 28px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .mock-header .mock-user { display: flex; align-items: center; gap: 12px; }
+        .mock-header .mock-user .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--secondary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+        .mock-body { padding: 28px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+        .mock-sidebar { display: flex; flex-direction: column; gap: 4px; }
+        .mock-sidebar a { padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text-gray); text-decoration: none; transition: var(--transition); font-size: 0.9rem; cursor: pointer; }
+        .mock-sidebar a:hover, .mock-sidebar a.active { background: var(--bg-light); color: var(--text-dark); }
+        .mock-sidebar a i { margin-right: 10px; width: 20px; }
+        .mock-content .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .mock-content .stat-card { background: var(--bg-light); padding: 20px; border-radius: var(--radius-sm); }
+        .stat-card .label { font-size: 0.8rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-card .value { font-size: 1.8rem; font-weight: 700; margin-top: 4px; }
+        .chart-container { background: var(--bg-light); padding: 20px; border-radius: var(--radius-sm); height: 220px; }
+
+        /* ===== AUTH FORMS ===== */
+        .auth-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+        .auth-overlay.active { display: flex; }
+        .auth-modal {
+            background: var(--bg-white); border-radius: var(--radius);
+            padding: 48px; max-width: 440px; width: 100%;
+            box-shadow: var(--shadow-lg); position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .auth-modal .close-btn {
+            position: absolute; top: 16px; right: 20px;
+            background: none; border: none; font-size: 1.5rem;
+            color: var(--text-gray); cursor: pointer;
+            transition: var(--transition);
+        }
+        .auth-modal .close-btn:hover { color: var(--text-dark); }
+        .auth-modal h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+        .auth-modal p { color: var(--text-gray); margin-bottom: 28px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px 16px; border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm); font-family: 'Inter', sans-serif;
+            font-size: 1rem; background: var(--bg-light); color: var(--text-dark);
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+        }
+        .form-group .error { color: var(--danger); font-size: 0.85rem; margin-top: 4px; display: none; }
+        .auth-switch { text-align: center; margin-top: 20px; color: var(--text-gray); }
+        .auth-switch a { color: var(--secondary); cursor: pointer; font-weight: 600; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { background: var(--bg-white); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .testimonial-card { padding: 32px; border-radius: var(--radius); border: 1px solid var(--border-color); transition: var(--transition); }
+        .testimonial-card:hover { box-shadow: var(--shadow-md); }
+        .testimonial-card .stars { color: #F59E0B; margin-bottom: 12px; }
+        .testimonial-card blockquote { font-style: italic; color: var(--text-gray); margin-bottom: 16px; line-height: 1.7; }
+        .testimonial-card .author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-card .author .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--secondary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9rem; }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--bg-light); }
+        .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background: var(--bg-white); border-radius: var(--radius-sm); border: 1px solid var(--border-color); overflow: hidden; }
+        .faq-item .question { padding: 20px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; transition: var(--transition); }
+        .faq-item .question:hover { color: var(--secondary); }
+        .faq-item .question i { transition: var(--transition); color: var(--text-gray); }
+        .faq-item .answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-item .answer-inner { padding: 0 24px 20px; color: var(--text-gray); line-height: 1.7; }
+        .faq-item.active .question i { transform: rotate(180deg); }
+        .faq-item.active .answer { max-height: 200px; }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-panel {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg-light); z-index: 1500; overflow-y: auto;
+        }
+        .admin-panel.active { display: block; }
+        .admin-header {
+            background: var(--bg-white); padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 10;
+        }
+        .admin-header h2 { font-size: 1.4rem; font-weight: 800; }
+        .admin-body { padding: 24px; max-width: 1400px; margin: 0 auto; }
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .admin-stat-card { background: var(--bg-white); padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+        .admin-stat-card .label { font-size: 0.8rem; color: var(--text-gray); text-transform: uppercase; }
+        .admin-stat-card .value { font-size: 2rem; font-weight: 800; margin-top: 4px; }
+        .admin-table-wrap { background: var(--bg-white); border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); }
+        .admin-table { width: 100%; border-collapse: collapse; }
+        .admin-table th { background: var(--bg-light); padding: 12px 16px; text-align: left; font-weight: 600; font-size: 0.85rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.05em; }
+        .admin-table td { padding: 12px 16px; border-top: 1px solid var(--border-color); }
+        .admin-table .status { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .status-active { background: rgba(16,185,129,0.15); color: var(--accent); }
+        .status-inactive { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .status-pending { background: rgba(245,158,11,0.15); color: var(--warning); }
+
+        /* ===== FOOTER ===== */
+        .footer { background: var(--primary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 30px; }
+        .footer-brand p { color: rgba(255,255,255,0.6); margin-top: 12px; max-width: 320px; line-height: 1.7; }
+        .footer h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+        .footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; padding: 4px 0; transition: var(--transition); }
+        .footer a:hover { color: white; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+        .footer-socials { display: flex; gap: 16px; }
+        .footer-socials a { color: rgba(255,255,255,0.4); font-size: 1.2rem; transition: var(--transition); }
+        .footer-socials a:hover { color: white; }
+
+        /* ===== NOTIFICATIONS ===== */
+        .notification-toast {
+            position: fixed; bottom: 24px; right: 24px;
+            background: var(--bg-white); border-radius: var(--radius-sm);
+            padding: 16px 24px; box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--secondary);
+            max-width: 400px; z-index: 3000;
+            transform: translateX(120%); transition: transform 0.4s ease;
+        }
+        .notification-toast.show { transform: translateX(0); }
+        .notification-toast .title { font-weight: 700; }
+        .notification-toast .message { color: var(--text-gray); font-size: 0.9rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin: 0 auto 36px; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-card { max-width: 100%; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-white); padding: 24px; border-bottom: 1px solid var(--border-color); gap: 16px; }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .hero-content h1 { font-size: 2.6rem; }
+            .mock-body { grid-template-columns: 1fr; }
+            .mock-sidebar { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+            .mock-sidebar a { padding: 6px 12px; font-size: 0.8rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .hero-stats { flex-direction: column; gap: 16px; align-items: center; }
+            .section-header h2 { font-size: 2rem; }
+            .auth-modal { padding: 32px 24px; margin: 16px; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2rem; }
+            .hero-card { padding: 24px; }
+            .feature-card { padding: 24px; }
+            .btn { padding: 10px 20px; font-size: 0.85rem; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate { animation: fadeInUp 0.8s ease forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    NAVBAR
+    ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-shield-halved"></i>
+                Credo<span>va</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#" onclick="openAdmin()"><i class="fas fa-crown"></i> Admin</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-primary" id="authBtn" onclick="openAuth()">
+                    <i class="fas fa-user"></i> Sign In
+                </button>
+                <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+    HERO
+    ============================================ -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="animate">
+                        <h1>Trust the <br /><span class="highlight">Future of Security</span></h1>
+                        <p>Credova is a next-generation digital trust platform built for the modern era. Secure, transparent, and built with innovation at its core.</p>
+                    </div>
+                    <div class="hero-buttons animate delay-1">
+                        <button class="btn btn-primary" onclick="showDashboard()">
+                            <i class="fas fa-crown"></i> Launch Dashboard
+                        </button>
+                        <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                            <i class="fas fa-arrow-right"></i> Learn More
+                        </button>
+                    </div>
+                    <div class="hero-stats animate delay-2">
+                        <div class="stat"><h3>99.9%</h3><p>Uptime Guarantee</p></div>
+                        <div class="stat"><h3>10K+</h3><p>Active Users</p></div>
+                        <div class="stat"><h3>256-bit</h3><p>Encryption</p></div>
+                    </div>
+                </div>
+                <div class="hero-visual animate delay-3">
+                    <div class="hero-card">
+                        <div class="card-header">
+                            <i class="fas fa-check-circle" style="color: var(--accent); font-size: 1.5rem;"></i>
+                            <span class="badge">Secure</span>
+                            <span style="margin-left: auto; color: var(--text-gray); font-size: 0.85rem;">v2.0</span>
+                        </div>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-shield"></i> Enterprise-grade security</li>
+                            <li><i class="fas fa-bolt"></i> Real-time protection</li>
+                            <li><i class="fas fa-lock"></i> End-to-end encryption</li>
+                            <li><i class="fas fa-user-check"></i> Role-based access control</li>
+                            <li><i class="fas fa-chart-line"></i> Advanced analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FEATURES
+    ============================================ -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Built for the <span class="highlight">Modern Era</span></h2>
+                <p>Everything you need to build trust, secure data, and scale with confidence.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate delay-1">
+                    <div class="icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Zero-Trust Security</h3>
+                    <p>Every request is verified. Every session is authenticated. Every action is logged.</p>
+                </div>
+                <div class="feature-card animate delay-2">
+                    <div class="icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud-Native</h3>
+                    <p>Built for scale with Docker, Kubernetes-ready, and optimized for any cloud provider.</p>
+                </div>
+                <div class="feature-card animate delay-3">
+                    <div class="icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Real-Time Everything</h3>
+                    <p>Live notifications, instant updates, and real-time collaboration with Socket.IO.</p>
+                </div>
+                <div class="feature-card animate delay-1">
+                    <div class="icon"><i class="fas fa-palette"></i></div>
+                    <h3>Beautiful UI</h3>
+                    <p>Premium design with dark mode, glassmorphism, and smooth animations.</p>
+                </div>
+                <div class="feature-card animate delay-2">
+                    <div class="icon"><i class="fas fa-database"></i></div>
+                    <h3>Scalable Database</h3>
+                    <p>PostgreSQL with Prisma ORM, Redis caching, and automated backups.</p>
+                </div>
+                <div class="feature-card animate delay-3">
+                    <div class="icon"><i class="fas fa-code"></i></div>
+                    <h3>Developer Friendly</h3>
+                    <p>Clean architecture, TypeScript, Swagger docs, and comprehensive testing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    DASHBOARD PREVIEW
+    ============================================ -->
+    <section class="dashboard-preview section" id="dashboard">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Your <span class="highlight">Command Center</span></h2>
+                <p>Every user gets a personalized dashboard with real-time insights and controls.</p>
+            </div>
+            <div class="dashboard-mock animate">
+                <div class="mock-header">
+                    <div class="mock-user">
+                        <div class="avatar" id="userAvatar">JD</div>
+                        <div>
+                            <strong id="userName">John Doe</strong>
+                            <span style="color: var(--text-gray); font-size: 0.85rem; display: block;" id="userEmail">john@credova.com</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-ghost" style="padding: 8px 16px; font-size: 0.85rem;" onclick="showNotification('New notification', 'You have 3 unread messages')">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="btn btn-ghost" style="padding: 8px 16px; font-size: 0.85rem;" onclick="openAuth()">
+                            <i class="fas fa-user"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mock-body">
+                    <div class="mock-sidebar">
+                        <a href="#" class="active" onclick="switchTab(event, 'overview')"><i class="fas fa-chart-pie"></i> Overview</a>
+                        <a href="#" onclick="switchTab(event, 'profile')"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="switchTab(event, 'security')"><i class="fas fa-lock"></i> Security</a>
+                        <a href="#" onclick="switchTab(event, 'notifications')"><i class="fas fa-bell"></i> Notifications</a>
+                        <a href="#" onclick="switchTab(event, 'settings')"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" onclick="toggle2FA()"><i class="fas fa-shield"></i> 2FA</a>
+                        <a href="#" style="margin-top: 12px; color: var(--danger);" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                    <div class="mock-content">
+                        <div id="dashboardContent">
+                            <div class="stats-grid">
+                                <div class="stat-card"><div class="label">Total Projects</div><div class="value" style="color: var(--secondary);">12</div></div>
+                                <div class="stat-card"><div class="label">Active Sessions</div><div class="value" style="color: var(--accent);">3</div></div>
+                                <div class="stat-card"><div class="label">Security Score</div><div class="value" style="color: var(--warning);">96%</div></div>
+                                <div class="stat-card"><div class="label">Notifications</div><div class="value" style="color: #8B5CF6;" id="notifCount">8</div></div>
+                            </div>
+                            <div class="chart-container"><canvas id="dashboardChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    TESTIMONIALS
+    ============================================ -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Trusted by <span class="highlight">Thousands</span></h2>
+                <p>What our users say about Credova.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate delay-1">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>"Credova completely transformed how we handle user authentication and security. The dashboard is incredibly intuitive."</blockquote>
+                    <div class="author"><div class="avatar">SM</div><div><div class="name">Sarah Mitchell</div><div class="role">CTO, TechFlow Inc.</div></div></div>
+                </div>
+                <div class="testimonial-card animate delay-2">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>"The real-time notifications and RBAC system saved us months of development time. Highly recommend."</blockquote>
+                    <div class="author"><div class="avatar">MR</div><div><div class="name">Marcus Reed</div><div class="role">Lead Developer, CloudNine</div></div></div>
+                </div>
+                <div class="testimonial-card animate delay-3">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>"Security meets elegance. Credova's design is premium, and the 2FA implementation is flawless."</blockquote>
+                    <div class="author"><div class="avatar">AL</div><div><div class="name">Amanda Liu</div><div class="role">Security Engineer, SecureNet</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FAQ
+    ============================================ -->
+    <section class="faq section" id="faq">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Frequently Asked <span class="highlight">Questions</span></h2>
+                <p>Everything you need to know about Credova.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="question" onclick="toggleFaq(this)"><span>What is Credova?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer"><div class="answer-inner">Credova is a secure digital trust platform that combines enterprise-grade security with modern design. It provides authentication, authorization, real-time notifications, and comprehensive user management.</div></div>
+                </div>
+                <div class="faq-item">
+                    <div class="question" onclick="toggleFaq(this)"><span>How secure is Credova?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer"><div class="answer-inner">Credova implements industry-leading security: JWT with refresh tokens, 2FA, bcrypt password hashing, CSRF protection, XSS prevention, rate limiting, and comprehensive audit logging.</div></div>
+                </div>
+                <div class="faq-item">
+                    <div class="question" onclick="toggleFaq(this)"><span>Can I deploy Credova on my own servers?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer"><div class="answer-inner">Absolutely! Credova is fully open-source and comes with Docker configuration, Nginx setup, and comprehensive deployment guides for self-hosting on any cloud provider.</div></div>
+                </div>
+                <div class="faq-item">
+                    <div class="question" onclick="toggleFaq(this)"><span>What technologies does Credova use?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer"><div class="answer-inner">Credova is built with Next.js 15, React 19, TypeScript, Node.js, Express, PostgreSQL, Prisma, Redis, Socket.IO, and Docker — making it a modern, full-stack powerhouse.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    AUTH MODAL
+    ============================================ -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal">
+            <button class="close-btn" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+            <div id="authFormContainer">
+                <h2 id="authTitle">Welcome Back</h2>
+                <p id="authSubtitle">Sign in to your Credova account</p>
+                
+                <div id="authError" style="background: rgba(239,68,68,0.1); color: var(--danger); padding: 12px; border-radius: var(--radius-sm); margin-bottom: 16px; display: none;"></div>
+
+                <form id="authForm" onsubmit="handleAuth(event)">
+                    <div id="nameField" class="form-group" style="display: none;">
+                        <label>Full Name</label>
+                        <input type="text" id="authName" placeholder="John Doe" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="authEmail" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="authPassword" placeholder="••••••••" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="authSubmitBtn">Sign In</button>
+                </form>
+
+                <div class="auth-switch">
+                    <span id="authSwitchText">Don't have an account?</span>
+                    <a id="authSwitchLink" onclick="switchAuthMode()">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    ADMIN PANEL
+    ============================================ -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-crown" style="color: var(--warning);"></i> Admin Dashboard</h2>
+            <div>
+                <button class="btn btn-ghost" onclick="closeAdmin()"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+        <div class="admin-body">
+            <div class="admin-stats">
+                <div class="admin-stat-card"><div class="label">Total Users</div><div class="value" id="totalUsers">1,284</div></div>
+                <div class="admin-stat-card"><div class="label">Active Sessions</div><div class="value" id="activeSessions">342</div></div>
+                <div class="admin-stat-card"><div class="label">Reports</div><div class="value" id="totalReports">23</div></div>
+                <div class="admin-stat-card"><div class="label">Revenue</div><div class="value" id="totalRevenue">$12,480</div></div>
+            </div>
+            
+            <h3 style="margin-bottom: 16px;">👥 User Management</h3>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <tr>
+                            <td><strong>John Doe</strong></td>
+                            <td>john@credova.com</td>
+                            <td><span class="status status-active">Admin</span></td>
+                            <td><span class="status status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: 4px 12px; font-size: 0.8rem;"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-ghost" style="padding: 4px 12px; font-size: 0.8rem; color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sarah Mitchell</strong></td>
+                            <td>sarah@techflow.com</td>
+                            <td><span class="status status-active">Moderator</span></td>
+                            <td><span class="status status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: 4px 12px; font-size: 0.8rem;"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-ghost" style="padding: 4px 12px; font-size: 0.8rem; color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marcus Reed</strong></td>
+                            <td>marcus@cloudnine.com</td>
+                            <td><span class="status status-pending">Member</span></td>
+                            <td><span class="status status-inactive">Suspended</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: 4px 12px; font-size: 0.8rem;"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-ghost" style="padding: 4px 12px; font-size: 0.8rem; color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    NOTIFICATION TOAST
+    ============================================ -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="title" id="notifTitle">New Notification</div>
+        <div class="message" id="notifMessage">You have a new message</div>
+    </div>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo" style="color: white;">
+                        <i class="fas fa-shield-halved"></i>
+                        Credo<span style="color: var(--secondary);">va</span>
+                    </a>
+                    <p>Building trust through innovation. Secure, transparent, and built for the future.</p>
+                </div>
+                <div><h4>Product</h4><a href="#features">Features</a><a href="#dashboard">Dashboard</a><a href="#">Pricing</a><a href="#">Documentation</a></div>
+                <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Contact</a></div>
+                <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Security</a><a href="#">Cookie Policy</a></div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Credova. All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    COMPLETE JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        const state = {
+            isLoggedIn: false,
+            isAdmin: false,
+            user: null,
+            is2FAEnabled: false,
+            authMode: 'login', // 'login' or 'register'
+            notifications: [
+                { id: 1, title: 'Welcome!', message: 'Welcome to Credova!', read: false },
+                { id: 2, title: 'Security Alert', message: 'New login detected from Chrome', read: false },
+                { id: 3, title: '2FA Setup', message: 'Enable 2FA for extra security', read: false },
+            ]
+        };
+
+        const users = [
+            { id: 1, name: 'John Doe', email: 'admin@credova.com', password: 'Admin@123', role: 'admin', avatar: 'JD' },
+            { id: 2, name: 'Sarah Mitchell', email: 'sarah@techflow.com', password: 'password123', role: 'moderator', avatar: 'SM' },
+            { id: 3, name: 'Marcus Reed', email: 'marcus@cloudnine.com', password: 'password123', role: 'member', avatar: 'MR' },
+        ];
+
+        // ============================================
+        // THEME TOGGLE
+        // ============================================
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.querySelector('i').className = 'fas fa-sun';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.querySelector('i').className = 'fas fa-moon';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.querySelector('i').className = 'fas fa-sun';
+            }
+        });
+
+        // ============================================
+        // HAMBURGER MENU
+        // ============================================
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // ============================================
+        // FAQ TOGGLE
+        // ============================================
+        function toggleFaq(element) {
+            const item = element.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        // ============================================
+        // AUTHENTICATION
+        // ============================================
+        function openAuth() {
+            document.getElementById('authOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            updateAuthForm();
+        }
+
+        function closeAuth() {
+            document.getElementById('authOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function switchAuthMode() {
+            state.authMode = state.authMode === 'login' ? 'register' : 'login';
+            updateAuthForm();
+        }
+
+        function updateAuthForm() {
+            const isLogin = state.authMode === 'login';
+            document.getElementById('authTitle').textContent = isLogin ? 'Welcome Back' : 'Create Account';
+            document.getElementById('authSubtitle').textContent = isLogin ? 'Sign in to your Credova account' : 'Start your journey with Credova';
+            document.getElementById('authSubmitBtn').textContent = isLogin ? 'Sign In' : 'Create Account';
+            document.getElementById('authSwitchText').textContent = isLogin ? "Don't have an account?" : "Already have an account?";
+            document.getElementById('authSwitchLink').textContent = isLogin ? 'Sign Up' : 'Sign In';
+            document.getElementById('nameField').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('authError').style.display = 'none';
+        }
+
+        function handleAuth(event) {
+            event.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value;
+            const errorEl = document.getElementById('authError');
+
+            if (state.authMode === 'login') {
+                // Login
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    state.isLoggedIn = true;
+                    state.user = user;
+                    state.isAdmin = user.role === 'admin';
+                    updateUI();
+                    closeAuth();
+                    showNotification('Welcome back!', `Hello, ${user.name}!`);
+                    if (state.isAdmin) {
+                        showNotification('Admin Access', 'You have admin privileges');
+                    }
+                } else {
+                    errorEl.textContent = 'Invalid email or password. Try: admin@credova.com / Admin@123';
+                    errorEl.style.display = 'block';
+                }
+            } else {
+                // Register
+                if (!name || !email || !password) {
+                    errorEl.textContent = 'Please fill in all fields';
+                    errorEl.style.display = 'block';
+                    return;
+                }
+                if (users.find(u => u.email === email)) {
+                    errorEl.textContent = 'Email already registered. Please sign in.';
+                    errorEl.style.display = 'block';
+                    return;
+                }
+                const newUser = {
+                    id: users.length + 1,
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: 'member',
+                    avatar: name.split(' ').map(n => n[0]).join('').toUpperCase()
+                };
+                users.push(newUser);
+                state.isLoggedIn = true;
+                state.user = newUser;
+                state.isAdmin = false;
+                updateUI();
+                closeAuth();
+                showNotification('Account created!', `Welcome to Credova, ${name}!`);
+            }
+        }
+
+        function logout() {
+            state.isLoggedIn = false;
+            state.user = null;
+            state.isAdmin = false;
+            updateUI();
+            showNotification('Logged out', 'You have been securely logged out');
+        }
+
+        function updateUI() {
+            const authBtn = document.getElementById('authBtn');
+            if (state.isLoggedIn && state.user) {
+                authBtn.innerHTML = `<i class="fas fa-user"></i> ${state.user.name}`;
+                document.getElementById('userAvatar').textContent = state.user.avatar;
+                document.getElementById('userName').textContent = state.user.name;
+                document.getElementById('userEmail').textContent = state.user.email;
+            } else {
+                authBtn.innerHTML = `<i class="fas fa-user"></i> Sign In`;
+            }
+            updateNotifCount();
+        }
+
+        // ============================================
+        // 2FA TOGGLE
+        // ============================================
+        function toggle2FA() {
+            state.is2FAEnabled = !state.is2FAEnabled;
+            showNotification(
+                state.is2FAEnabled ? '2FA Enabled' : '2FA Disabled',
+                state.is2FAEnabled ? 'Two-factor authentication is now active' : 'Two-factor authentication has been turned off'
+            );
+        }
+
+        // ============================================
+        // NOTIFICATIONS
+        // ============================================
+        let notifTimeout;
+
+        function showNotification(title, message) {
+            const toast = document.getElementById('notificationToast');
+            document.getElementById('notifTitle').textContent = title;
+            document.getElementById('notifMessage').textContent = message;
+            toast.classList.add('show');
+            clearTimeout(notifTimeout);
+            notifTimeout = setTimeout(() => toast.classList.remove('show'), 4000);
+            if (state.isLoggedIn) {
+                state.notifications.unshift({ id: Date.now(), title, message, read: false });
+                updateNotifCount();
+            }
+        }
+
+        function updateNotifCount() {
+            const unread = state.notifications.filter(n => !n.read).length;
+            document.getElementById('notifCount').textContent = unread;
+        }
+
+        // ============================================
+        // DASHBOARD CHART
+        // ============================================
+        function showDashboard() {
+            document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('dashboardChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Active Users',
+                            data: [65, 78, 90, 82, 105, 130, 145],
+                            borderColor: '#2563EB',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#2563EB',
+                        }, {
+                            label: 'Security Events',
+                            data: [12, 8, 15, 10, 7, 5, 3],
+                            borderColor: '#10B981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#10B981',
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-gray').trim(),
+                                    font: { family: 'Inter' }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim(),
+                                },
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-gray').trim(),
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim(),
+                                },
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-gray').trim(),
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            updateUI();
+        });
+
+        // ============================================
+        // DASHBOARD TABS
+        // ============================================
+        function switchTab(event, tab) {
+            event.preventDefault();
+            document.querySelectorAll('.mock-sidebar a').forEach(el => el.classList.remove('active'));
+            event.target.closest('a').classList.add('active');
+
+            const content = document.getElementById('dashboardContent');
+            if (tab === 'profile') {
+                content.innerHTML = `
+                    <div style="padding: 20px; background: var(--bg-light); border-radius: var(--radius-sm);">
+                        <h3>👤 Profile Settings</h3>
+                        <p style="color: var(--text-gray);">Name: ${state.user ? state.user.name : 'John Doe'}</p>
+                        <p style="color: var(--text-gray);">Email: ${state.user ? state.user.email : 'john@credova.com'}</p>
+                        <p style="color: var(--text-gray);">Role: ${state.user ? state.user.role : 'Member'}</p>
+                        <button class="btn btn-primary" style="margin-top: 16px;" onclick="showNotification('Profile Updated', 'Your profile has been saved')">Save Changes</button>
+                    </div>
+                `;
+            } else if (tab === 'security') {
+                content.innerHTML = `
+                    <div style="padding: 20px; background: var(--bg-light); border-radius: var(--radius-sm);">
+                        <h3>🔒 Security Settings</h3>
+                        <p style="color: var(--text-gray);">Two-Factor Authentication: ${state.is2FAEnabled ? '✅ Enabled' : '❌ Disabled'}</p>
+                        <p style="color: var(--text-gray);">Last Login: Today at 2:30 PM</p>
+                        <p style="color: var(--text-gray);">Active Sessions: 3</p>
+                        <button class="btn btn-primary" style="margin-top: 16px;" onclick="showNotification('Password Changed', 'Your password has been updated')">Change Password</button>
+                    </div>
+                `;
+            } else if (tab === 'notifications') {
+                let notifHtml = `<div style="padding: 20px; background: var(--bg-light); border-radius: var(--radius-sm);"><h3>🔔 Notifications</h3>`;
+                state.notifications.forEach(n => {
+                    notifHtml += `
+                        <div style="padding: 12px; background: var(--bg-white); border-radius: var(--radius-sm); margin-bottom: 8px; border-left: 3px solid ${n.read ? 'var(--border-color)' : 'var(--secondary)'};">
+                            <strong>${n.title}</strong>
+                            <p style="color: var(--text-gray); font-size: 0.9rem;">${n.message}</p>
+                            <small style="color: var(--text-light);">${n.read ? 'Read' : 'Unread'}</small>
+                            <button class="btn btn-ghost" style="padding: 2px 8px; font-size: 0.8rem; margin-left: 8px;" onclick="markAsRead(${n.id})">Mark Read</button>
+                        </div>
+                    `;
+                });
+                notifHtml += `</div>`;
+                content.innerHTML = notifHtml;
+            } else if (tab === 'settings') {
+                content.innerHTML = `
+                    <div style="padding: 20px; background: var(--bg-light); border-radius: var(--radius-sm);">
+                        <h3>⚙️ Settings</h3>
+                        <p style="color: var(--text-gray);">Theme: ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'Dark' : 'Light'}</p>
+                        <p style="color: var(--text-gray);">Language: English</p>
+                        <p style="color: var(--text-gray);">Timezone: UTC</p>
+                        <button class="btn btn-accent" style="margin-top: 16px;" onclick="showNotification('Settings Saved', 'Your preferences have been updated')">Save Settings</button>
+                    </div>
+                `;
+            } else {
+                // Overview (default)
+                content.innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="label">Total Projects</div><div class="value" style="color: var(--secondary);">12</div></div>
+                        <div class="stat-card"><div class="label">Active Sessions</div><div class="value" style="color: var(--accent);">3</div></div>
+                        <div class="stat-card"><div class="label">Security Score</div><div class="value" style="color: var(--warning);">96%</div></div>
+                        <div class="stat-card"><div class="label">Notifications</div><div class="value" style="color: #8B5CF6;" id="notifCount2">${state.notifications.filter(n => !n.read).length}</div></div>
+                    </div>
+                    <div class="chart-container"><canvas id="dashboardChart2"></canvas></div>
+                `;
+                setTimeout(() => {
+                    const ctx2 = document.getElementById('dashboardChart2');
+                    if (ctx2) {
+                        new Chart(ctx2, {
+                            type: 'line',
+                            data: {
+                                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                                datasets: [{
+                                    label: 'Active Users',
+                                    data: [65, 78, 90, 82, 105, 130, 145],
+                                    borderColor: '#2563EB',
+                                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                                    fill: true,
+                                    tension: 0.4,
+                                    pointRadius: 4,
+                                    pointBackgroundColor: '#2563EB',
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        labels: {
+                                            color: getComputedStyle(document.documentElement).getPropertyValue('--text-gray').trim(),
+                                            font: { family: 'Inter' }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: {
+                                            color: getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim(),
+                                        },
+                                        ticks: {
+                                            color: getComputedStyle(document.documentElement).getPropertyValue('--text-gray').trim(),
+                                        }
+                                    },
+                                    x: {
+                                        grid: {
+                                            color: getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim(),
+                                        },
+                                        ticks: {
+                                            color: getComputedStyle(document.documentElement).getPropertyValue('--text-gray').trim(),
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }, 100);
+            }
+        }
+
+        function markAsRead(id) {
+            const notif = state.notifications.find(n => n.id === id);
+            if (notif) {
+                notif.read = true;
+                updateNotifCount();
+                showNotification('Marked as read', 'Notification has been marked as read');
+                // Refresh the notifications tab
+                document.querySelector('.mock-sidebar a[onclick*="notifications"]')?.click();
+            }
+        }
+
+        // ============================================
+        // ADMIN PANEL
+        // ============================================
+        function openAdmin() {
+            if (!state.isLoggedIn) {
+                showNotification('Access Denied', 'Please sign in to access the admin panel');
+                openAuth();
+                return;
+            }
+            if (!state.isAdmin) {
+                showNotification('Access Denied', 'You need admin privileges to access this panel');
+                return;
+            }
+            document.getElementById('adminPanel').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ============================================
+        // CLOSE MODALS ON BACKDROP CLICK
+        // ============================================
+        document.getElementById('authOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeAuth();
+        });
+
+        document.getElementById('adminPanel').addEventListener('click', function(e) {
+            if (e.target === this) closeAdmin();
+        });
+
+        // ============================================
+        // KEYBOARD SHORTCUTS
+        // ============================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('authOverlay').classList.contains('active')) closeAuth();
+                if (document.getElementById('adminPanel').classList.contains('active')) closeAdmin();
+            }
+        });
+
+        // ============================================
+        // CONSOLE WELCOME
+        // ============================================
+        console.log('%c🚀 Credova v2.0 - Complete Platform', 'font-size: 24px; font-weight: bold; color: #2563EB;');
+        console.log('%c🔐 Secure Digital Trust Platform', 'font-size: 14px; color: #64748B;');
+        console.log('%c✨ Everything works in a single HTML file!', 'font-size: 14px; color: #10B981;');
+        console.log('%c📧 Demo Login: admin@credova.com / Admin@123', 'font-size: 12px; color: #F59E0B;');
+        console.log('%c🛠️ Features: Auth, 2FA, Admin Panel, Real-time Notifications, Charts, Dark Mode', 'font-size: 12px; color: #8B5CF6;');
+    </script>
+
+</body>
+</html>
